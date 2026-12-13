@@ -1,3 +1,8 @@
+import { Jost } from 'next/font/google';
+import './kc.css';
+
+const sans = Jost({ subsets: ['latin'], weight: ['300', '400', '500'], display: 'swap' });
+
 export const metadata = {
   metadataBase: new URL('https://thehouseofkc.com'),
 
@@ -5,7 +10,7 @@ export const metadata = {
     'TheHouseofKC – Bespoke Heirloom Jewelry by Shree Santosh Kumar Ji Choraria | Bangalore',
 
   description:
-    'Exclusive tailor-made heirloom jewelry by TheHouseofKC, honoring Shree Santosh Kumar Ji Choraria’s legacy. Crafted in Bangalore for those who build, preserve, and pass on lasting legacies.',
+    'Exclusive tailor-made heirloom jewelry, antiques and art by TheHouseofKC, honoring Shree Santosh Kumar Ji Choraria’s legacy. Based in Bangalore.',
 
   icons: {
     icon: '/logo.png',
@@ -24,6 +29,8 @@ export const metadata = {
     'custom jewelry Bangalore',
     'luxury jewelry',
     'Bangalore jeweler',
+    'antiques Bangalore',
+    'antique art India',
   ],
 
   authors: [{ name: 'TheHouseofKC' }],
@@ -78,15 +85,19 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#000000',
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
         <script src="https://cdn.tailwindcss.com"></script>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
       </head>
-      <body className="bg-white text-black">{children}</body>
+      <body className={`${sans.className} bg-black text-white`}>{children}</body>
     </html>
   );
 }
